@@ -1,17 +1,15 @@
 import logo from "./logo.svg";
 import "./App.css";
-import UserInfoContext from "./context/UserInfoContext";
-import BlogPage from "./components/BlogPage";
+import { React, useContext } from "react";
+import { ThemeProvider } from "./context/ThemeProvider";
+import ContentComponent from "./components/ContentComponent";
 
-export default function App() {
-  const userInfo = {
-    username: "Admin",
-    isAdmin: "true",
-  };
-
+function App() {
   return (
-    <UserInfoContext.Provider value={userInfo}>
-      <BlogPage />
-    </UserInfoContext.Provider>
+    <ThemeProvider>
+      <ContentComponent />
+    </ThemeProvider>
   );
 }
+
+export default App;
